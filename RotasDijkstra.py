@@ -1,8 +1,9 @@
-import copy
-import heapq
-import math
-import os
-from itertools import islice
+#bibliotecas usadas
+import copy #biblioteca que cria uma cópia da rede para simular falhas
+import heapq #biblioteca utilizada para colocar nós na fila e retirar o de menor distâncias
+import math #biblioteca para calcular a distancia entre os pontos dos equipamentos
+import os #usada para salvar as imagens geradas na pasta do projeto
+from itertools import islice #usada para pecorrer sequencias
 
 import matplotlib
 
@@ -10,8 +11,8 @@ MOSTRAR_JANELA = True
 if not MOSTRAR_JANELA:
     matplotlib.use("Agg")  
 
-import matplotlib.pyplot as plt
-import networkx as nx
+import matplotlib.pyplot as plt #biblioteca que desenha os gráficos e salva os pngs
+import networkx as nx #biblioteca do grafo
 
 PASTA = os.path.dirname(os.path.abspath(__file__))
 
@@ -38,7 +39,7 @@ class Roteador:
 class RedeMalha:
     def __init__(self, tamanho_pacote=1):
         self.grafo = nx.Graph()
-        self.roteadores = {}                  # nome -> objeto Roteador
+        self.roteadores = {}                  # nome: objeto Roteador
         self.tamanho_pacote = tamanho_pacote  # em MB
 
     # Função que coloca um equipamento na rede (vira um nó do grafo, com tipo e posição)
