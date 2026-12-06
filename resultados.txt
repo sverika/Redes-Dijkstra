@@ -1,0 +1,97 @@
+
+MALHA PARCIAL - 9 links
+
+1) Análise da topologia
+   Links                             9
+   Densidade (1.0 = todos ligados)   0.43
+   Rede conexa                       sim
+   Conectividade de links            1
+   Custo médio das rotas             28.2 ms
+   Roteadores críticos               Switch LabCircuitos, LabCircuitos
+   Links críticos                    LabCircuitos - Switch LabCircuitos; Switch LabCircuitos - PC LabCircuitos
+
+2) Melhor rota (Gateway -> Auditório)
+   Gateway -> LabProg -> Auditório  (43.0 ms)
+   Validação: Dijkstra manual 43.0 ms | NetworkX 43.0 ms | OK
+
+3) Rotas alternativas
+   Rota 1: Gateway -> LabProg -> Auditório  (43.0 ms)
+   Rota 2: Gateway -> LabCircuitos -> LabProg -> Auditório  (51.4 ms)
+   Rota 3: Gateway -> LabProg -> Administracao -> Auditório  (52.0 ms)
+
+4) Tabela de roteamento a partir de Gateway
+   Destino               Custo (ms)   Caminho
+   LabCircuitos                16.9   Gateway -> LabCircuitos
+   LabProg                     21.5   Gateway -> LabProg
+   Switch LabCircuitos         28.8   Gateway -> LabCircuitos -> Switch LabCircuitos
+   Administracao               35.6   Gateway -> LabProg -> Administracao
+   PC LabCircuitos             40.7   Gateway -> LabCircuitos -> Switch LabCircuitos -> PC LabCircuitos
+   Auditório                   43.0   Gateway -> LabProg -> Auditório
+
+5) Falha de cada link da melhor rota
+   Gateway - LabProg caiu: Gateway -> LabCircuitos -> LabProg -> Auditório  (51.4 ms)
+   LabProg - Auditório caiu: Gateway -> LabProg -> Administracao -> Auditório  (52.0 ms)
+
+6) Falha de cada equipamento intermediário da melhor rota
+   LabProg caiu: Gateway -> LabCircuitos -> Administracao -> Auditório  (52.2 ms)
+
+7) Desenho das rotas salvo em: rotas_malha_parcial.png
+
+MALHA TOTAL - 12 links
+
+1) Análise da topologia
+   Links                             12
+   Densidade (1.0 = todos ligados)   0.57
+   Rede conexa                       sim
+   Conectividade de links            1
+   Custo médio das rotas             27.3 ms
+   Roteadores críticos               Switch LabCircuitos, LabCircuitos
+   Links críticos                    LabCircuitos - Switch LabCircuitos; Switch LabCircuitos - PC LabCircuitos
+
+2) Melhor rota (Gateway -> Auditório)
+   Gateway -> LabProg -> Auditório  (43.0 ms)
+   Validação: Dijkstra manual 43.0 ms | NetworkX 43.0 ms | OK
+
+3) Rotas alternativas
+   Rota 1: Gateway -> LabProg -> Auditório  (43.0 ms)
+   Rota 2: Gateway -> LabCircuitos -> Auditório  (46.2 ms)
+   Rota 3: Gateway -> Administracao -> Auditório  (48.7 ms)
+
+4) Tabela de roteamento a partir de Gateway
+   Destino               Custo (ms)   Caminho
+   LabCircuitos                16.9   Gateway -> LabCircuitos
+   LabProg                     21.5   Gateway -> LabProg
+   Switch LabCircuitos         28.8   Gateway -> LabCircuitos -> Switch LabCircuitos
+   Administracao               32.3   Gateway -> Administracao
+   PC LabCircuitos             40.7   Gateway -> LabCircuitos -> Switch LabCircuitos -> PC LabCircuitos
+   Auditório                   43.0   Gateway -> LabProg -> Auditório
+
+5) Falha de cada link da melhor rota
+   Gateway - LabProg caiu: Gateway -> LabCircuitos -> Auditório  (46.2 ms)
+   LabProg - Auditório caiu: Gateway -> LabCircuitos -> Auditório  (46.2 ms)
+
+6) Falha de cada equipamento intermediário da melhor rota
+   LabProg caiu: Gateway -> LabCircuitos -> Auditório  (46.2 ms)
+
+7) Desenho das rotas salvo em: rotas_malha_total.png
+
+TIPO DE TRÁFEGO (melhor rota conforme o tamanho do pacote)
+
+   Malha parcial
+      Voz (0.001 MB)    Gateway -> LabProg -> Auditório  (15.0 ms)
+      Arquivo (100 MB)  Gateway -> LabProg -> Auditório  (2826.0 ms)
+
+   Malha total
+      Voz (0.001 MB)    Gateway -> Auditório  (13.0 ms)
+      Arquivo (100 MB)  Gateway -> LabProg -> Auditório  (2826.0 ms)
+
+GRÁFICO DE LINHA (custo das rotas x tamanho do pacote) salvo em: grafico_tamanho_pacote.png
+
+RESUMO COMPARATIVO
+   Indicador                                Malha parcial     Malha total
+   Links                                                9              12
+   Densidade                                         0.43            0.57
+   Custo médio das rotas (ms)                        28.2            27.3
+   Melhor rota (ms)                                  43.0            43.0
+   Rotas alternativas encontradas                       3               3
+   Pior custo após falha de link (ms)                52.0            46.2
