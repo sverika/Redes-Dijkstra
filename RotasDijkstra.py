@@ -235,7 +235,7 @@ def grafico_tamanho_pacote(origem, destino, arquivo="grafico_tamanho_pacote.png"
         candidatas = []
         for mb in tamanhos:
             rede.atualizar_pacote(mb)
-            for caminho, _ in rede.rotas_alternativas(origem, destino, k=3):
+            for caminho, _ in rede.rotas_alternativas(origem, destino, r=3):
                 if caminho not in candidatas:
                     candidatas.append(caminho)
 
@@ -316,7 +316,7 @@ def relatorio(nome, alcance, origem, destino):
     assert ok, "Dijkstra manual difere do NetworkX!"
 
     # 3) As 3 melhores rotas
-    rotas = rede.rotas_alternativas(origem, destino, k=3)
+    rotas = rede.rotas_alternativas(origem, destino, r=3)
     imprimir("\n3) Rotas alternativas")
     for i, (c, v) in enumerate(rotas, start=1):
         imprimir(f"   Rota {i}: {formatar_rota(c, v)}")
